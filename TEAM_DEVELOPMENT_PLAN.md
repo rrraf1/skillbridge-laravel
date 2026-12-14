@@ -266,8 +266,8 @@ erDiagram
 | REQ-01 | Laravel MVC + MySQL (>=7 tables, >=5 cols, >=4 FKs) | Challenge | P2 | M2 | Not Started | `database/migrations/` | — | — |
 | REQ-02 | Seeders >= 15 dummy records | Challenge | P2 | M2 | Not Started | `database/seeders/` | — | — |
 | REQ-03 | 4 User Roles + Spatie Permission + Custom Middleware | Challenge + Desc | P1/P2 | M1/M2 | Not Started | `app/Http/Middleware/` | — | — |
-| REQ-04 | Auth (Register, Login, Logout, Hash, Unique Email/Username) | Challenge + Desc | P1 | M1 | Not Started | `AuthController` | — | — |
-| REQ-05 | Landing Page + Consistent Header/Footer + Responsive UI | Challenge + Desc | P1 | M1 | Not Started | `resources/views/layouts/` | — | — |
+| REQ-04 | Auth (Register, Login, Logout, Hash, Unique Email/Username) | Challenge + Desc | P1 | M1 | Committed | `AuthController`, `RegisterRequest`, `LoginRequest` | `AuthTest` (5 tests passed) | `acf4ed6` |
+| REQ-05 | Landing Page + Consistent Header/Footer + Responsive UI | Challenge + Desc | P1 | M1 | Committed | `resources/views/layouts/app.blade.php`, `landing.blade.php` | `LandingPageTest` (1 test passed) | `90be0f7` |
 | REQ-06 | Competency Assessment (RPL/TKJ, 5 MCQ, 20m, <70% gap) | Desc | P3 | M3 | Not Started | `AssessmentController` | — | — |
 | REQ-07 | Assessment Report & Recommendations | Desc | P3 | M3 | Not Started | `AssessmentService` | — | — |
 | REQ-08 | Learning Hub (10 modules, XP, Levels, 4 Badges) | Desc | P3 | M3 | Not Started | `LearningController` | — | — |
