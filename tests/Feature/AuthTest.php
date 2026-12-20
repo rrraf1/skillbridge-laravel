@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -10,6 +11,12 @@ use Tests\TestCase;
 class AuthTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(RolePermissionSeeder::class);
+    }
 
     public function test_user_can_register_with_valid_data_and_hashed_password(): void
     {
@@ -29,6 +36,7 @@ class AuthTest extends TestCase
         $this->assertNotNull($user);
         $this->assertSame('budi_smk', $user->username);
         $this->assertSame('student', $user->role);
+        $this->assertTrue($user->hasRole('student'));
         $this->assertTrue(Hash::check('password123', $user->password));
     }
 
@@ -77,6 +85,7 @@ class AuthTest extends TestCase
             'password' => Hash::make('secret123'),
             'role' => 'student',
         ]);
+        $user->assignRole('student');
 
         $login = $this->post('/login', [
             'email' => 'siswa@smk.sch.id',

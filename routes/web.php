@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -28,4 +29,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
     Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
+});
+
+Route::middleware(['auth', 'activity.log'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
+
+    Route::put('/profile/student', [ProfileController::class, 'updateStudent'])
+        ->middleware('ensure.role:student')
+        ->name('profile.student.update');
+
+    Route::put('/profile/school', [ProfileController::class, 'updateSchool'])
+        ->middleware('ensure.role:school')
+        ->name('profile.school.update');
+
+    Route::put('/profile/company', [ProfileController::class, 'updateCompany'])
+        ->middleware('ensure.role:company')
+        ->name('profile.company.update');
 });
