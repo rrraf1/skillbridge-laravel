@@ -56,6 +56,7 @@ class AuthController extends Controller
                     'role' => $request->string('role')->toString(),
                 ]);
             });
+            $user->assignRole($user->role);
 
             Auth::login($user);
             $request->session()->regenerate();
