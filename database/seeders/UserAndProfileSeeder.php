@@ -136,14 +136,9 @@ class UserAndProfileSeeder extends Seeder
             );
         }
 
-        // 4. Students (3 RPL + 3 TKJ)
+        // 4. Students
         $studentsData = [
-            ['email' => 'rizky@student.test', 'username' => 'rizky_rpl', 'name' => 'Rizky Pratama', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 600, 'level' => 2],
-            ['email' => 'siti@student.test', 'username' => 'siti_rpl', 'name' => 'Siti Rahma', 'major' => 'RPL', 'school' => 0, 'skills' => ['HTML', 'CSS', 'JavaScript', 'Tailwind'], 'status' => 'employed', 'xp' => 300, 'level' => 1],
-            ['email' => 'budi@student.test', 'username' => 'budi_rpl', 'name' => 'Budi Santoso', 'major' => 'RPL', 'school' => 1, 'skills' => ['REST API', 'SQL', 'Testing'], 'status' => 'continuing_education', 'xp' => 200, 'level' => 1],
-            ['email' => 'dina@student.test', 'username' => 'dina_tkj', 'name' => 'Dina Lestari', 'major' => 'TKJ', 'school' => 0, 'skills' => ['Subnetting', 'MikroTik', 'LAN/WAN'], 'status' => 'seeking', 'xp' => 500, 'level' => 2],
-            ['email' => 'fajar@student.test', 'username' => 'fajar_tkj', 'name' => 'Fajar Nugroho', 'major' => 'TKJ', 'school' => 1, 'skills' => ['Linux Server', 'Nginx', 'Firewall'], 'status' => 'employed', 'xp' => 400, 'level' => 1],
-            ['email' => 'nabila@student.test', 'username' => 'nabila_tkj', 'name' => 'Nabila Putri', 'major' => 'TKJ', 'school' => 1, 'skills' => ['Cisco Routing', 'Monitoring', 'Troubleshooting'], 'status' => 'entrepreneur', 'xp' => 150, 'level' => 1],
+            ['email' => 'febry@gmail.test', 'username' => 'Febry K', 'name' => 'Febry Kaisar', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 0, 'level' => 1],
         ];
 
         foreach ($studentsData as $data) {
