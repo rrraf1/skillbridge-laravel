@@ -1,0 +1,44 @@
+Persiapan database dengan MySQL
+1. Harus terhubung ke 1 database dan memiliki minimal 7 tabel
+2. Setiap tabel memiliki primary key, minimal memiliki 5 atribut, dan relasi antar tabel (minimal 4 tabel saling berelasi/terdapat foreign key)
+3. Terdapat data dummy/data percobaan minimal 15 data yang disimpan dalam Laravel seeder.
+4. Semua tabel dalam database dibuat laravel migration
+
+UI/UX
+1. Desain tampilan website harus responsif, menggunakan layout yang mendukung berbagai ukuran layar
+2. Harus ada halaman utama yang memberikan gambaran umum aplikasi dan navigasi ke fitur utama aplikasi
+3. Setiap halaman harus memiliki header, konten, dan footer yang rapi serta konsisten pada setiap halaman
+4. Tambahkan fitur seperti search bar global, pagination pada data tabel, dan modal untuk interaksi seperti input atau konfirmasi.
+
+Programming Laravel
+1. Gunakan konsep MVC (Model, View, Controller)
+2. Aplikasi harus memiliki fungsi CRUD (Create, Read, Update, Delete) pada minimal 5 tabel.
+3. Harus terdapat lebih dari 3 role pengguna dengan hak akses yang berbeda-beda. Contoh : role mahasiswa, role dosen, role superadmin.
+4. Gunakan Eloquent ORM untuk semua operasi database, termasuk relasi seperti hasMany, belongsToMany, dan lainnya.
+5. Harus ada penanganan error pada setiap proses function. Implementasikan validasi input (misalnya dengan FormRequest), handling error, dan flash message untuk feedback pengguna.
+6. Fitur login dan registrasi pengguna dengan validasi data (username dan password harus unik).
+7. Harus ada transaksi di dalam fitur aplikasi websitenya, misalnya :
+    a) Pengajuan pemesanan dan pembayaran.
+    b) Validasi data transaksi oleh admin/moderator.
+    c) Histori transaksi dengan filter berdasarkan tanggal dan status.
+
+Fitur Tambahan (Pilih minimal 4 Fitur)
+- Form Request Validation : Gunakan Form Request untuk memisahkan logika validasi dari controller dan mempermudah pemeliharaan kode. Ini memungkinkan validasi yang lebih fleksibel dan reusable di berbagai endpoint.
+- File Upload dengan Storage Facade : Gunakan Laravel Storage untuk mengelola file upload dengan aman
+- Middleware Kustom : Buat middleware kustom untuk menambahkan lapisan logika pada request, seperti logging, rate limiting, atau pengaturan user-agent.
+- Integrasi API. Gunakan API pihak ketiga seperti:
+    1. Payment Gateway: Integrasi dengan Midtrans, Stripe, atau PayPal.
+    2. API Lokasi: Gunakan Google Maps atau OpenStreetMap untuk fitur seperti pencarian lokasi.
+    3. Social Media Login: Login menggunakan Google, Facebook, atau GitHub.
+- Export/Import Data
+    1. Export Data: Data dapat diunduh dalam format CSV, Excel, atau PDF.
+    2. Import Data: Fitur untuk mengunggah file CSV/Excel ke database dengan validasi data.
+- Notifikasi
+    1. Real-time Notifications: Menggunakan Laravel Broadcast dengan Pusher atau WebSocket.
+    2. Email Notifications: Notifikasi transaksi atau informasi penting melalui email.
+- Graphical Data Visualization : Tambahkan dashboard admin dengan grafik dan statistik menggunakan Chart.js atau Highcharts.
+- Role dan Permission yang Lebih Detail : Gunakan package seperti Spatie Laravel Permission untuk mengelola hak akses setiap pengguna berdasarkan modul aplikasi.
+- Dark Mode : Tambahkan pilihan dark mode pada aplikasi untuk pengalaman pengguna yang lebih modern
+- QR Code : Tambahkan fitur untuk membuat atau membaca QR Code, misalnya untuk tiket atau informasi transaksi.
+- Dynamic Forms : Formulir yang dapat menyesuaikan berdasarkan input pengguna, seperti menambahkan field baru secara dinamis.
+- Job Queues dan Background Processing : Gunakan Laravel Queues untuk menjalankan tugas berat di latar belakang, seperti pengiriman email massal, pemrosesan data besar, atau notifikasi batch. Ini memungkinkan aplikasi tetap responsif meskipun ada proses yang membutuhkan waktu lama.

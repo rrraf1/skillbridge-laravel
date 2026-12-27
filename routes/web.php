@@ -1,0 +1,49 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', fn () => view('landing'))->name('landing');
+Route::get('/search', fn () => view('landing'))->name('search');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', fn () => view('dashboard.index'))->name('dashboard');
+    Route::get('/learning', fn () => view('dashboard.index'))->name('learning.index');
+    Route::get('/interview', fn () => view('dashboard.index'))->name('interview.index');
+    Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');
+    Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
+    Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
+    Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
+    Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
+    Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
+    Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
+});
+
+Route::middleware(['auth', 'activity.log'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
+
+    Route::put('/profile/student', [ProfileController::class, 'updateStudent'])
+        ->middleware('ensure.role:student')
+        ->name('profile.student.update');
+
+    Route::put('/profile/school', [ProfileController::class, 'updateSchool'])
+        ->middleware('ensure.role:school')
+        ->name('profile.school.update');
+
+    Route::put('/profile/company', [ProfileController::class, 'updateCompany'])
+        ->middleware('ensure.role:company')
+        ->name('profile.company.update');
+});
