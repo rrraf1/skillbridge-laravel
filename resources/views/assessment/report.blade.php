@@ -61,8 +61,8 @@
                 <p class="small text-secondary">Modul berikut dipilih dari skill yang masih di bawah {{ \App\Services\AssessmentService::GAP_THRESHOLD }}%:</p>
                 <div class="list-group">
                     @foreach ($modules as $module)
-                        {{-- Tautan ke halaman modul diganti di F3 --}}
-                        <a href="{{ route('learning.index') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <a href="{{ route('learning.modules.show', ['module' => $module->slug]) }}"
+                           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                             <span>
                                 <span class="fw-semibold">{{ $module->title }}</span><br>
                                 <span class="small text-secondary">{{ $module->skill }}</span>

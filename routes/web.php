@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LearningController;
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -22,7 +23,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/learning', fn () => view('dashboard.index'))->name('learning.index');
     Route::get('/interview', fn () => view('dashboard.index'))->name('interview.index');
     Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');
     Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
@@ -41,6 +41,20 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.compl
         Route::post('/attempt/{attempt}', [AssessmentController::class, 'submit'])->name('submit');
         Route::get('/attempt/{attempt}/report', [AssessmentController::class, 'report'])->name('report');
     });
+
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('learning')
+    ->name('learning.')
+    ->group(function () {
+        Route::get('/', [LearningController::class, 'index'])->name('index');
+        Route::get('/activities', [LearningController::class, 'activities'])->name('activities');
+        Route::get('/modules/{module:slug}', [LearningController::class, 'showModule'])->name('modules.show');
+        Route::get('/modules/{module:slug}/quiz', [LearningController::class, 'quiz'])->name('modules.quiz');
+        Route::post('/modules/{module:slug}/quiz', [LearningController::class, 'submitQuiz'])->name('modules.quiz.submit');
+        Route::get('/missions/{mission}', [LearningController::class, 'showMission'])->name('missions.show');
+        Route::post('/missions/{mission}/complete', [LearningController::class, 'completeMission'])->name('missions.complete');
+    });
+
 Route::middleware(['auth', 'activity.log'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');

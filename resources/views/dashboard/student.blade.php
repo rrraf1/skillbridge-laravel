@@ -82,11 +82,11 @@
                 <div class="card-body p-4">
                     <h2 class="h5 fw-bold">Rekomendasi Belajar</h2>
                     @forelse ($modules as $module)
-                        <a href="{{ route('learning.index') }}" class="d-block py-2 border-bottom text-decoration-none">
-                            <span class="fw-semibold">{{ $module->title }}</span><br>
-                            <span class="small text-secondary">{{ $module->skill }}</span>
-                        </a>
-                    @empty
+    <a href="{{ route('learning.modules.show', ['module' => $module->slug]) }}" class="d-block py-2 border-bottom text-decoration-none">
+        <span class="fw-semibold">{{ $module->title }}</span><br>
+        <span class="small text-secondary">{{ $module->skill }}</span>
+    </a>
+@empty
                         <p class="small text-secondary mb-0">
                             {{ $latestAttempt ? 'Tidak ada gap kompetensi. Pertahankan!' : 'Selesaikan asesmen untuk mendapat rekomendasi modul.' }}
                         </p>
@@ -108,19 +108,27 @@
                 </div>
             </div>
 
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h2 class="h5 fw-bold">Aktivitas Terakhir</h2>
-                    @forelse ($activities as $activity)
-                        <div class="d-flex justify-content-between small py-2 border-bottom">
-                            <span>{{ $activity->description }}</span>
-                            <span class="text-secondary text-nowrap ms-3">{{ $activity->created_at->diffForHumans() }}</span>
-                        </div>
-                    @empty
-                        <p class="small text-secondary mb-0">Belum ada aktivitas.</p>
-                    @endforelse
-                </div>
+           <div class="card shadow-sm">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0">Aktivitas Terakhir</h2>
+            <a href="{{ route('learning.activities') }}" class="small text-decoration-none fw-semibold">Lihat semua</a>
+        </div>
+        @forelse ($activities as $activity)
+            <div class="d-flex justify-content-between align-items-center small py-2 border-bottom">
+                <span>{{ $activity->description }}</span>
+                <span class="text-nowrap ms-3">
+                    @if ($activity->xp_earned > 0)
+                        <span class="badge text-bg-primary me-1">+{{ $activity->xp_earned }} XP</span>
+                    @endif
+                    <span class="text-secondary">{{ $activity->created_at->diffForHumans() }}</span>
+                </span>
             </div>
+        @empty
+            <p class="small text-secondary mb-0">Belum ada aktivitas.</p>
+        @endforelse
+    </div>
+</div>
         </div>
     </div>
 </div>
