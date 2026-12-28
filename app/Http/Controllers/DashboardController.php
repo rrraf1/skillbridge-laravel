@@ -45,7 +45,11 @@ class DashboardController extends Controller
                 ? $this->assessments->recommendedModules($latestAttempt)
                 : collect(),
             'badges' => $user->badges()->get(),
-            'activities' => $user->activities()->latest()->take(5)->get(),
+            'activities' => $user->activities()
+                ->where('type', '!=', 'http_action')
+                ->latest()
+                ->take(5)
+                ->get(),
         ]);
     }
 }
