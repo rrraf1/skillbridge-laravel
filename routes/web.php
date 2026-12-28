@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AssessmentController;
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -31,6 +32,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
 
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('assessment')->name('assessment.')->group(function () {
+        Route::get('/', [AssessmentController::class, 'index'])->name('index');
+        Route::post('/{assessment:slug}/start', [AssessmentController::class, 'start'])->name('start');
+        Route::get('/attempt/{attempt}', [AssessmentController::class, 'show'])->name('show');
+        Route::post('/attempt/{attempt}', [AssessmentController::class, 'submit'])->name('submit');
+        Route::get('/attempt/{attempt}/report', [AssessmentController::class, 'report'])->name('report');
+    });
 Route::middleware(['auth', 'activity.log'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
