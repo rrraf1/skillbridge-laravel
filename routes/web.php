@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ResumeController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -26,7 +27,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
     Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
     Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
     Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
@@ -77,6 +77,15 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.compl
         Route::put('/{portfolio}', [PortfolioController::class, 'update'])->name('update');
         Route::delete('/{portfolio}/image', [PortfolioController::class, 'destroyImage'])->name('image.destroy');
         Route::delete('/{portfolio}', [PortfolioController::class, 'destroy'])->name('destroy');
+    });
+    
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('resume')
+    ->name('resume.')
+    ->group(function () {
+        Route::get('/', [ResumeController::class, 'index'])->name('index');
+        Route::put('/', [ResumeController::class, 'save'])->name('save');
+        Route::get('/print', [ResumeController::class, 'print'])->name('print');
     });
 
 Route::middleware(['auth', 'activity.log'])->group(function () {
