@@ -9,6 +9,7 @@ use App\Http\Controllers\LearningController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\CompanyJobVacancyController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -29,10 +30,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
     Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
-    Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
     Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.completed'])
+    ->prefix('company/jobs')
+    ->name('company.jobs.')
+    ->controller(CompanyJobVacancyController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{jobVacancy}', 'show')->name('show');
+        Route::get('/{jobVacancy}/edit', 'edit')->name('edit');
+        Route::put('/{jobVacancy}', 'update')->name('update');
+        Route::patch('/{jobVacancy}/status', 'toggleStatus')->name('status');
+        Route::delete('/{jobVacancy}', 'destroy')->name('destroy');
+    });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
     ->prefix('assessment')->name('assessment.')->group(function () {
