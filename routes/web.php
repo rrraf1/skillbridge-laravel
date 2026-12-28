@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -20,7 +21,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => view('dashboard.index'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/learning', fn () => view('dashboard.index'))->name('learning.index');
     Route::get('/interview', fn () => view('dashboard.index'))->name('interview.index');
     Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');

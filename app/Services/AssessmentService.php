@@ -201,4 +201,19 @@ class AssessmentService
             default => 'Perlu Penguatan',
         };
     }
+
+        /** Modul belajar yang direkomendasikan dari gap kompetensi pada attempt ini. */
+    public function recommendedModules(AssessmentAttempt $attempt): Collection
+    {
+        $ids = $attempt->recommended_learning ?? [];
+
+        if ($ids === []) {
+            return collect();
+        }
+
+        return LearningModule::query()
+            ->whereIn('id', $ids)
+            ->orderBy('order_index')
+            ->get();
+    }
 }

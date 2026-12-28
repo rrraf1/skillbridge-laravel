@@ -24,6 +24,13 @@
         </div>
     </div>
 
+        <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3">Grafik Kompetensi</h2>
+            <canvas id="skillChart" height="110" role="img" aria-label="Grafik skor per kompetensi"></canvas>
+        </div>
+    </div>
+
     <div class="row g-4 mb-4">
         <div class="col-lg-7">
             <div class="card h-100 shadow-sm">
@@ -44,6 +51,29 @@
                 </div>
             </div>
         </div>
+            <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h5 fw-bold">Rekomendasi Modul Belajar</h2>
+
+            @if ($modules->isEmpty())
+                <p class="small text-secondary mb-0">Belum ada rekomendasi karena tidak ada gap kompetensi.</p>
+            @else
+                <p class="small text-secondary">Modul berikut dipilih dari skill yang masih di bawah {{ \App\Services\AssessmentService::GAP_THRESHOLD }}%:</p>
+                <div class="list-group">
+                    @foreach ($modules as $module)
+                        {{-- Tautan ke halaman modul diganti di F3 --}}
+                        <a href="{{ route('learning.index') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <span>
+                                <span class="fw-semibold">{{ $module->title }}</span><br>
+                                <span class="small text-secondary">{{ $module->skill }}</span>
+                            </span>
+                            <span class="badge text-bg-primary">Pelajari</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
 
         <div class="col-lg-5">
             <div class="card h-100 shadow-sm">
@@ -78,3 +108,31 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('skillChart');
+        if (!canvas || !window.Chart) return;
+
+        const skills = @json($skills);
+
+        new window.Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: skills.map((s) => s.skill),
+                datasets: [{
+                    label: 'Skor (%)',
+                    data: skills.map((s) => s.score),
+                    backgroundColor: skills.map((s) => (s.is_gap ? '#ffc107' : '#198754')),
+                }],
+            },
+            options: {
+                scales: { y: { beginAtZero: true, max: 100 } },
+                plugins: { legend: { display: false } },
+            },
+        });
+    });
+</script>
+@endpush

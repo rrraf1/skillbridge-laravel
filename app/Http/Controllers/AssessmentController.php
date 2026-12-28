@@ -139,6 +139,7 @@ class AssessmentController extends Controller
             'score' => $score,
             'level' => $this->assessments->readinessLabel($score),
             'skills' => $this->assessments->skillBreakdown($attempt),
+            'modules' => $this->assessments->recommendedModules($attempt),
         ]);
     }
 
