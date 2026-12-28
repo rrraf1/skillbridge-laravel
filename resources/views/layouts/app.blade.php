@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'SkillBridge SMK — Ekosistem Persiapan Karir Siswa SMK')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>@yield('title', 'SkillBridge SMK - Ekosistem Persiapan Karir Siswa SMK')</title>
+    @vite(['resources/js/app.js'])
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+<body class="d-flex flex-column min-vh-100 bg-white text-dark">
 
     @include('partials.header')
 
-    <main class="flex-1">
+    <main class="flex-grow-1">
         @include('partials.flash')
         @yield('content')
     </main>
@@ -25,17 +26,18 @@
         x-on:confirm-modal.window="open = true; title = $event.detail.title; message = $event.detail.message; formId = $event.detail.formId"
         x-show="open"
         x-cloak
-        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 print:hidden"
+        class="position-fixed top-0 start-0 z-3 align-items-center justify-content-center w-100 h-100 bg-dark bg-opacity-50 p-3 d-print-none"
+        :class="{ 'd-flex': open }"
         style="display: none;"
     >
-        <div @click.away="open = false" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900" x-text="title">Konfirmasi</h3>
-            <p class="text-sm text-slate-600" x-text="message"></p>
-            <div class="flex justify-end gap-3 pt-2">
-                <button type="button" @click="open = false" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">
+        <div @click.away="open = false" class="bg-white rounded border p-4 shadow w-100" style="max-width: 28rem">
+            <h3 class="h5 fw-bold" x-text="title">Konfirmasi</h3>
+            <p class="text-secondary" x-text="message"></p>
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" @click="open = false" class="btn btn-outline-secondary btn-sm">
                     Batal
                 </button>
-                <button type="button" @click="if(formId) document.getElementById(formId).submit(); open = false;" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">
+                <button type="button" @click="if(formId) document.getElementById(formId).submit(); open = false;" class="btn btn-dark btn-sm">
                     Ya, Lanjutkan
                 </button>
             </div>

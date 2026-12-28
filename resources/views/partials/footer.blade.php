@@ -1,10 +1,9 @@
-<footer class="py-8 bg-white border-t border-slate-200/80 text-xs text-slate-500 print:hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="font-medium">&copy; {{ date('Y') }} SkillBridge SMK. Ekosistem Persiapan Karir Siswa SMK Indonesia.</p>
-        <div class="flex items-center gap-6 font-bold">
-            <a href="{{ route('landing') }}#fitur" class="hover:text-blue-600 transition-colors">Fitur Utama</a>
-            <a href="{{ route('landing') }}#alur" class="hover:text-blue-600 transition-colors">Alur Kerja</a>
-            <a href="{{ route('search') }}" class="hover:text-blue-600 transition-colors">Pencarian Global</a>
-        </div>
+<footer class="border-top py-4 small text-secondary d-print-none">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+        <p class="mb-0">&copy; {{ date('Y') }} SkillBridge SMK. Ekosistem persiapan karier siswa SMK Indonesia.</p>
+        <nav class="d-flex flex-wrap gap-3">
+            <a class="link-secondary" href="{{ route('landing') }}#fitur">Fitur</a>
+            <a class="link-secondary" href="{{ route('search') }}">Pencarian</a>
+        </nav>
     </div>
 </footer>
