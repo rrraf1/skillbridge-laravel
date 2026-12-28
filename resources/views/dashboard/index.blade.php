@@ -4,8 +4,12 @@
 
 @section('content')
 <div class="container py-5">
-    <p class="text-secondary mb-2">{{ ucfirst(auth()->user()->role) }}</p>
-    <h1 class="h2 fw-bold">Halo, {{ auth()->user()->name }}.</h1>
-    <p class="text-secondary">Selamat datang di SkillBridge SMK. Pilih menu di atas untuk melanjutkan.</p>
+    <div class="card shadow-sm">
+        <div class="card-body p-4 p-md-5">
+            <span class="badge bg-primary-subtle text-primary-emphasis text-uppercase">Peran: {{ auth()->user()->role }}</span>
+            <h1 class="h3 fw-bold mt-3">Halo, {{ auth()->user()->name }}!</h1>
+            <p class="text-secondary mb-0">Selamat datang di dashboard SkillBridge SMK ({{ '@' . auth()->user()->username }}).</p>
+        </div>
+    </div>
 </div>
 @endsection

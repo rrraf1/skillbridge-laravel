@@ -1,6 +1,21 @@
-<div class="container">
-    @if(session('success'))<div class="alert alert-success mt-3" role="alert">{{ session('success') }}</div>@endif
-    @if(session('error'))<div class="alert alert-danger mt-3" role="alert">{{ session('error') }}</div>@endif
-    @if(session('warning'))<div class="alert alert-warning mt-3" role="alert">{{ session('warning') }}</div>@endif
-    @if($errors->any())<div class="alert alert-danger mt-3" role="alert"><p class="fw-semibold mb-1">Periksa kembali isian berikut:</p><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<div class="container pt-3">
+    @foreach (['success' => 'success', 'error' => 'danger', 'warning' => 'warning'] as $key => $type)
+        @if (session($key))
+            <div class="alert alert-{{ $type }} alert-dismissible fade show" role="alert">
+                {{ session($key) }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        @endif
+    @endforeach
+
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+            <p class="fw-bold mb-1">Terjadi kesalahan validasi:</p>
+            <ul class="mb-0 ps-3">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 </div>

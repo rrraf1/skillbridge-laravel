@@ -4,12 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'SkillBridge SMK - Ekosistem Persiapan Karir Siswa SMK')</title>
+    <title>@yield('title', 'SkillBridge SMK — Ekosistem Persiapan Karir Siswa SMK')</title>
     @vite(['resources/js/app.js'])
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     @stack('styles')
 </head>
-<body class="d-flex flex-column min-vh-100 bg-white text-dark">
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 
     @include('partials.header')
 
@@ -20,26 +19,19 @@
 
     @include('partials.footer')
 
-    {{-- Reusable Confirmation Modal --}}
-    <div
-        x-data="{ open: false, title: '', message: '', formId: null }"
-        x-on:confirm-modal.window="open = true; title = $event.detail.title; message = $event.detail.message; formId = $event.detail.formId"
-        x-show="open"
-        x-cloak
-        class="position-fixed top-0 start-0 z-3 align-items-center justify-content-center w-100 h-100 bg-dark bg-opacity-50 p-3 d-print-none"
-        :class="{ 'd-flex': open }"
-        style="display: none;"
-    >
-        <div @click.away="open = false" class="bg-white rounded border p-4 shadow w-100" style="max-width: 28rem">
-            <h3 class="h5 fw-bold" x-text="title">Konfirmasi</h3>
-            <p class="text-secondary" x-text="message"></p>
-            <div class="d-flex justify-content-end gap-2">
-                <button type="button" @click="open = false" class="btn btn-outline-secondary btn-sm">
-                    Batal
-                </button>
-                <button type="button" @click="if(formId) document.getElementById(formId).submit(); open = false;" class="btn btn-dark btn-sm">
-                    Ya, Lanjutkan
-                </button>
+    {{-- Modal konfirmasi yang dapat dipakai ulang (lihat resources/js/app.js) --}}
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalTitle" data-confirm-title>Konfirmasi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" data-confirm-message>Apakah Anda yakin?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" data-confirm-yes data-bs-dismiss="modal">Ya, Lanjutkan</button>
+                </div>
             </div>
         </div>
     </div>

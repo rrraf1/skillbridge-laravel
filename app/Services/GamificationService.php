@@ -24,6 +24,33 @@ class GamificationService
     {
         return intdiv(max(0, $xp), self::XP_PER_LEVEL) + 1;
     }
+        /** Gelar level, hanya untuk tampilan. */
+    public function levelTitle(int $level): string
+    {
+        return match (true) {
+            $level <= 1 => 'Pemula',
+            $level === 2 => 'Talenta Muda',
+            $level === 3 => 'Praktisi',
+            $level === 4 => 'Profesional',
+            default => 'Ahli',
+        };
+    }
+
+    /** Ringkasan progres level untuk progress bar di dashboard. */
+    public function levelProgress(int $xp): array
+    {
+        $level = $this->calculateLevel($xp);
+        $inLevel = $xp % self::XP_PER_LEVEL;
+
+        return [
+            'level' => $level,
+            'title' => $this->levelTitle($level),
+            'xp_in_level' => $inLevel,
+            'xp_needed' => self::XP_PER_LEVEL,
+            'xp_to_next' => self::XP_PER_LEVEL - $inLevel,
+            'percent' => (int) round($inLevel / self::XP_PER_LEVEL * 100),
+        ];
+    }
 
     /**
      * Klaim XP misi dengan duplicate-claim guard dan transaksi atomik.

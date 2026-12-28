@@ -3,6 +3,13 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AssessmentController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LearningController;
+use App\Http\Controllers\InterviewController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ResumeController;
+
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -19,17 +26,67 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => view('dashboard.index'))->name('dashboard');
-    Route::get('/learning', fn () => view('dashboard.index'))->name('learning.index');
-    Route::get('/interview', fn () => view('dashboard.index'))->name('interview.index');
-    Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');
-    Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
     Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
     Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
     Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('assessment')->name('assessment.')->group(function () {
+        Route::get('/', [AssessmentController::class, 'index'])->name('index');
+        Route::post('/{assessment:slug}/start', [AssessmentController::class, 'start'])->name('start');
+        Route::get('/attempt/{attempt}', [AssessmentController::class, 'show'])->name('show');
+        Route::post('/attempt/{attempt}', [AssessmentController::class, 'submit'])->name('submit');
+        Route::get('/attempt/{attempt}/report', [AssessmentController::class, 'report'])->name('report');
+    });
+
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('learning')
+    ->name('learning.')
+    ->group(function () {
+        Route::get('/', [LearningController::class, 'index'])->name('index');
+        Route::get('/activities', [LearningController::class, 'activities'])->name('activities');
+        Route::get('/modules/{module:slug}', [LearningController::class, 'showModule'])->name('modules.show');
+        Route::get('/modules/{module:slug}/quiz', [LearningController::class, 'quiz'])->name('modules.quiz');
+        Route::post('/modules/{module:slug}/quiz', [LearningController::class, 'submitQuiz'])->name('modules.quiz.submit');
+        Route::get('/missions/{mission}', [LearningController::class, 'showMission'])->name('missions.show');
+        Route::post('/missions/{mission}/complete', [LearningController::class, 'completeMission'])->name('missions.complete');
+    });
+
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('interview')
+    ->name('interview.')
+    ->group(function () {
+        Route::get('/', [InterviewController::class, 'index'])->name('index');
+        Route::post('/start', [InterviewController::class, 'start'])->name('start');
+        Route::get('/{session}', [InterviewController::class, 'show'])->name('show');
+        Route::post('/{session}', [InterviewController::class, 'submit'])->name('submit');
+        Route::get('/{session}/result', [InterviewController::class, 'result'])->name('result');
+    });
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('portfolio')
+    ->name('portfolio.')
+    ->group(function () {
+        Route::get('/', [PortfolioController::class, 'index'])->name('index');
+        Route::get('/create', [PortfolioController::class, 'create'])->name('create');
+        Route::post('/', [PortfolioController::class, 'store'])->name('store');
+        Route::get('/{portfolio}/edit', [PortfolioController::class, 'edit'])->name('edit');
+        Route::put('/{portfolio}', [PortfolioController::class, 'update'])->name('update');
+        Route::delete('/{portfolio}/image', [PortfolioController::class, 'destroyImage'])->name('image.destroy');
+        Route::delete('/{portfolio}', [PortfolioController::class, 'destroy'])->name('destroy');
+    });
+    
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('resume')
+    ->name('resume.')
+    ->group(function () {
+        Route::get('/', [ResumeController::class, 'index'])->name('index');
+        Route::put('/', [ResumeController::class, 'save'])->name('save');
+        Route::get('/print', [ResumeController::class, 'print'])->name('print');
+    });
 
 Route::middleware(['auth', 'activity.log'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
