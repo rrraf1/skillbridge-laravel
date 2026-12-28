@@ -10,6 +10,7 @@ use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Controllers\CompanyJobVacancyController;
+use App\Http\Controllers\StudentJobPortalController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -28,11 +29,21 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
     Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
     Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('jobs')
+    ->name('jobs.')
+    ->controller(StudentJobPortalController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{jobVacancy}', 'show')->name('show');
+        Route::post('/{jobVacancy}/applications', 'apply')->name('applications.apply');
+        Route::delete('/applications/{jobApplication}', 'withdraw')->name('applications.withdraw');
+    });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.completed'])
     ->prefix('company/jobs')
