@@ -7,6 +7,8 @@ use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\InterviewController;
+use App\Http\Controllers\PortfolioController;
+
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -24,7 +26,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');
     Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
     Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
     Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
@@ -64,6 +65,18 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.compl
         Route::get('/{session}', [InterviewController::class, 'show'])->name('show');
         Route::post('/{session}', [InterviewController::class, 'submit'])->name('submit');
         Route::get('/{session}/result', [InterviewController::class, 'result'])->name('result');
+    });
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('portfolio')
+    ->name('portfolio.')
+    ->group(function () {
+        Route::get('/', [PortfolioController::class, 'index'])->name('index');
+        Route::get('/create', [PortfolioController::class, 'create'])->name('create');
+        Route::post('/', [PortfolioController::class, 'store'])->name('store');
+        Route::get('/{portfolio}/edit', [PortfolioController::class, 'edit'])->name('edit');
+        Route::put('/{portfolio}', [PortfolioController::class, 'update'])->name('update');
+        Route::delete('/{portfolio}/image', [PortfolioController::class, 'destroyImage'])->name('image.destroy');
+        Route::delete('/{portfolio}', [PortfolioController::class, 'destroy'])->name('destroy');
     });
 
 Route::middleware(['auth', 'activity.log'])->group(function () {
