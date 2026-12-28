@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LearningController;
+use App\Http\Controllers\InterviewController;
 
 Route::get('/', fn () => view('landing'))->name('landing');
 Route::get('/search', fn () => view('landing'))->name('search');
@@ -23,7 +24,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/interview', fn () => view('dashboard.index'))->name('interview.index');
     Route::get('/portfolio', fn () => view('dashboard.index'))->name('portfolio.index');
     Route::get('/resume', fn () => view('dashboard.index'))->name('resume.index');
     Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
@@ -53,6 +53,17 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.compl
         Route::post('/modules/{module:slug}/quiz', [LearningController::class, 'submitQuiz'])->name('modules.quiz.submit');
         Route::get('/missions/{mission}', [LearningController::class, 'showMission'])->name('missions.show');
         Route::post('/missions/{mission}/complete', [LearningController::class, 'completeMission'])->name('missions.complete');
+    });
+
+    Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('interview')
+    ->name('interview.')
+    ->group(function () {
+        Route::get('/', [InterviewController::class, 'index'])->name('index');
+        Route::post('/start', [InterviewController::class, 'start'])->name('start');
+        Route::get('/{session}', [InterviewController::class, 'show'])->name('show');
+        Route::post('/{session}', [InterviewController::class, 'submit'])->name('submit');
+        Route::get('/{session}/result', [InterviewController::class, 'result'])->name('result');
     });
 
 Route::middleware(['auth', 'activity.log'])->group(function () {
