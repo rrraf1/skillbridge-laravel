@@ -12,6 +12,8 @@ use App\Http\Controllers\ResumeController;
 use App\Http\Controllers\CompanyJobVacancyController;
 use App\Http\Controllers\StudentJobPortalController;
 use App\Http\Controllers\CompanyApplicantController;
+use App\Http\Controllers\TracerStudyController;
+use App\Http\Controllers\SchoolTracerDashboardController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -30,10 +32,25 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
-    Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
     Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('tracer')
+    ->name('tracer.')
+    ->controller(TracerStudyController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:school', 'profile.completed'])
+    ->prefix('school/tracer')
+    ->name('school.tracer.')
+    ->controller(SchoolTracerDashboardController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+    });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
     ->prefix('jobs')
