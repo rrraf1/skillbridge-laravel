@@ -13,7 +13,7 @@ class UserAndProfileSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = Hash::make('Password123!');
+        $password = Hash::make('localhost');
 
         // 1. Admin
         $admin = User::updateOrCreate(
@@ -138,7 +138,7 @@ class UserAndProfileSeeder extends Seeder
 
         // 4. Students
         $studentsData = [
-            ['email' => 'febry@gmail.test', 'username' => 'Febry K', 'name' => 'Febry Kaisar', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 0, 'level' => 1],
+            ['email' => 'febry@localhost', 'username' => 'Febry K', 'name' => 'Febry Kaisar', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 0, 'level' => 1],
         ];
 
         foreach ($studentsData as $data) {
