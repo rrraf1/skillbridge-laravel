@@ -11,6 +11,17 @@ use Illuminate\Validation\ValidationException;
 
 class JobApplicationService
 {
+    private const STATUS_TRANSITIONS = [
+        'submitted' => ['reviewed', 'rejected'],
+        'reviewed' => ['interviewing', 'rejected'],
+        'interviewing' => ['hired', 'rejected'],
+    ];
+
+    public function nextStatuses(string $status): array
+    {
+        return self::STATUS_TRANSITIONS[$status] ?? [];
+    }
+
     public function apply(User $student, JobVacancy $vacancy, ?string $coverLetter): JobApplication
     {
         try {
@@ -71,6 +82,27 @@ class JobApplicationService
             }
 
             $lockedApplication->update(['status' => 'withdrawn']);
+        });
+    }
+
+    public function updateStatus(JobApplication $application, string $status, ?string $reviewerNotes): void
+    {
+        DB::transaction(function () use ($application, $status, $reviewerNotes) {
+            $lockedApplication = JobApplication::query()
+                ->lockForUpdate()
+                ->findOrFail($application->id);
+
+            if (! in_array($status, $this->nextStatuses($lockedApplication->status), true)) {
+                throw ValidationException::withMessages([
+                    'status' => 'Perubahan status lamaran ini tidak diperbolehkan.',
+                ]);
+            }
+
+            $lockedApplication->update([
+                'status' => $status,
+                'reviewer_notes' => $reviewerNotes,
+                'reviewed_at' => $lockedApplication->reviewed_at ?? now(),
+            ]);
         });
     }
 }

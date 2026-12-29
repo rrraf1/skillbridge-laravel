@@ -22,6 +22,7 @@
                     <p class="text-secondary mb-0">{{ $vacancy->location }}</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('company.jobs.applicants.index', $vacancy) }}" class="btn btn-outline-primary">Lihat Pelamar</a>
                     <a href="{{ route('company.jobs.edit', $vacancy) }}" class="btn btn-outline-primary">Edit Lowongan</a>
                     <form method="POST" action="{{ route('company.jobs.status', $vacancy) }}">
                         @csrf
