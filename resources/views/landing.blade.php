@@ -7,9 +7,6 @@
 <section class="container py-5">
     <div class="row justify-content-center text-center py-lg-4">
         <div class="col-lg-9 col-xl-8">
-            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle text-uppercase px-3 py-2">
-                Platform Persiapan Karir Siswa SMK (RPL & TKJ)
-            </span>
 
             <h1 class="display-4 fw-bold mt-4">
                 Ukur Kesiapan Kerja, Tutup <span class="text-primary">Skill Gap</span>, dan Raih Karir Impian.
