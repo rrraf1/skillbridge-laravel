@@ -37,6 +37,35 @@ class StudentJobPortalController extends Controller
         ]);
     }
 
+    public function applications(Request $request): View
+    {
+        $filters = $request->validate([
+            'status' => ['nullable', Rule::in(['submitted', 'reviewed', 'interviewing', 'hired', 'rejected', 'withdrawn'])],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date'],
+        ]);
+
+        if (! empty($filters['from']) && ! empty($filters['to']) && $filters['from'] > $filters['to']) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'to' => 'Tanggal akhir harus sama atau setelah tanggal awal.',
+            ]);
+        }
+
+        $applications = $request->user()->jobApplications()
+            ->with('jobVacancy.company')
+            ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
+            ->when($filters['from'] ?? null, fn ($query, $from) => $query->whereDate('applied_at', '>=', $from))
+            ->when($filters['to'] ?? null, fn ($query, $to) => $query->whereDate('applied_at', '<=', $to))
+            ->latest('applied_at')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('jobs.applications.index', [
+            'applications' => $applications,
+            'filters' => $filters,
+        ]);
+    }
+
     public function show(Request $request, JobVacancy $jobVacancy): View
     {
         $student = $request->user();

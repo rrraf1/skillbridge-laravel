@@ -9,6 +9,7 @@
                 <span class="badge bg-primary-subtle text-primary-emphasis text-uppercase">Bursa Kerja</span>
                 <h1 class="h3 fw-bold mt-2 mb-1">Lowongan untuk Siswa SMK</h1>
                 <p class="text-secondary mb-0">Temukan kesempatan kerja yang sesuai dengan jurusan dan minat Anda.</p>
+                <a href="{{ route('jobs.applications.index') }}" class="btn btn-outline-primary mt-3">Riwayat Lamaran Saya</a>
             </div>
         </div>
 

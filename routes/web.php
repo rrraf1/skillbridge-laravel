@@ -11,6 +11,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Controllers\CompanyJobVacancyController;
 use App\Http\Controllers\StudentJobPortalController;
+use App\Http\Controllers\CompanyApplicantController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
@@ -40,6 +41,7 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.compl
     ->controller(StudentJobPortalController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/applications', 'applications')->name('applications.index');
         Route::get('/{jobVacancy}', 'show')->name('show');
         Route::post('/{jobVacancy}/applications', 'apply')->name('applications.apply');
         Route::delete('/applications/{jobApplication}', 'withdraw')->name('applications.withdraw');
@@ -54,10 +56,20 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.compl
         Route::get('/create', 'create')->name('create');
         Route::post('/', 'store')->name('store');
         Route::get('/{jobVacancy}', 'show')->name('show');
+        Route::get('/{jobVacancy}/applicants', [CompanyApplicantController::class, 'index'])->name('applicants.index');
         Route::get('/{jobVacancy}/edit', 'edit')->name('edit');
         Route::put('/{jobVacancy}', 'update')->name('update');
         Route::patch('/{jobVacancy}/status', 'toggleStatus')->name('status');
         Route::delete('/{jobVacancy}', 'destroy')->name('destroy');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.completed'])
+    ->prefix('company/applications')
+    ->name('company.applications.')
+    ->controller(CompanyApplicantController::class)
+    ->group(function () {
+        Route::get('/{jobApplication}', 'show')->name('show');
+        Route::patch('/{jobApplication}', 'update')->name('update');
     });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
