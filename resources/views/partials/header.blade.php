@@ -13,11 +13,12 @@
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
-            {{-- Pencarian global --}}
-            <form class="d-flex flex-grow-1 my-3 my-lg-0 mx-lg-3" role="search" action="{{ route('search') }}" method="GET">
-                <input class="form-control" type="search" name="q" value="{{ request('q') }}"
-                       placeholder="Cari lowongan, modul, portofolio..." aria-label="Pencarian global">
-            </form>
+            @if ($role === 'student')
+                <form class="d-flex flex-grow-1 my-3 my-lg-0 mx-lg-3" role="search" action="{{ route('search') }}" method="GET">
+                    <input class="form-control" type="search" name="q" value="{{ request('q') }}"
+                           placeholder="Cari lowongan, modul, portofolio..." aria-label="Pencarian global">
+                </form>
+            @endif
 
             <ul class="navbar-nav align-items-lg-center gap-lg-1">
                 @auth

@@ -14,10 +14,13 @@ use App\Http\Controllers\StudentJobPortalController;
 use App\Http\Controllers\CompanyApplicantController;
 use App\Http\Controllers\TracerStudyController;
 use App\Http\Controllers\SchoolTracerDashboardController;
+use App\Http\Controllers\GlobalSearchController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
-Route::get('/search', fn () => view('landing'))->name('search');
+Route::get('/search', [GlobalSearchController::class, 'index'])
+    ->middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->name('search');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
