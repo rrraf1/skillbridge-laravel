@@ -4,7 +4,9 @@
         <div class="d-flex gap-3 fw-semibold">
             <a class="link-secondary link-underline-opacity-0" href="{{ route('landing') }}#fitur">Fitur Utama</a>
             <a class="link-secondary link-underline-opacity-0" href="{{ route('landing') }}#alur">Alur Kerja</a>
-            <a class="link-secondary link-underline-opacity-0" href="{{ route('search') }}">Pencarian Global</a>
+            @if (auth()->check() && auth()->user()->isStudent())
+                <a class="link-secondary link-underline-opacity-0" href="{{ route('search') }}">Pencarian Global</a>
+            @endif
         </div>
     </div>
 </footer>
