@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\JobApplication;
 use App\Models\JobVacancy;
 use App\Models\User;
+use App\Notifications\ApplicationStatusChangedNotification;
+use App\Notifications\NewJobApplicationNotification;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -25,7 +27,7 @@ class JobApplicationService
     public function apply(User $student, JobVacancy $vacancy, ?string $coverLetter): JobApplication
     {
         try {
-            return DB::transaction(function () use ($student, $vacancy, $coverLetter) {
+            $application = DB::transaction(function () use ($student, $vacancy, $coverLetter) {
                 $student->loadMissing(['cv', 'studentProfile']);
 
                 if (! $student->cv) {
@@ -66,6 +68,16 @@ class JobApplicationService
                 'application' => 'Anda sudah pernah melamar lowongan ini.',
             ]);
         }
+
+        // Kirim notifikasi setelah transaksi database berhasil commit.
+        $application->loadMissing(['user.studentProfile', 'jobVacancy.company.user']);
+        $companyUser = $application->jobVacancy?->company?->user;
+
+        if ($companyUser) {
+            $companyUser->notify(new NewJobApplicationNotification($application));
+        }
+
+        return $application;
     }
 
     public function withdraw(JobApplication $application): void
@@ -87,7 +99,7 @@ class JobApplicationService
 
     public function updateStatus(JobApplication $application, string $status, ?string $reviewerNotes): void
     {
-        DB::transaction(function () use ($application, $status, $reviewerNotes) {
+        [$updatedApplication, $previousStatus] = DB::transaction(function () use ($application, $status, $reviewerNotes) {
             $lockedApplication = JobApplication::query()
                 ->lockForUpdate()
                 ->findOrFail($application->id);
@@ -98,11 +110,24 @@ class JobApplicationService
                 ]);
             }
 
+            $oldStatus = $lockedApplication->status;
+
             $lockedApplication->update([
                 'status' => $status,
                 'reviewer_notes' => $reviewerNotes,
                 'reviewed_at' => $lockedApplication->reviewed_at ?? now(),
             ]);
+
+            return [$lockedApplication, $oldStatus];
         });
+
+        // Kirim notifikasi setelah transaksi database berhasil commit.
+        $updatedApplication->loadMissing(['user', 'jobVacancy.company']);
+
+        if ($updatedApplication->user) {
+            $updatedApplication->user->notify(
+                new ApplicationStatusChangedNotification($updatedApplication, $previousStatus)
+            );
+        }
     }
 }
