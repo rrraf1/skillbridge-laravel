@@ -14,9 +14,16 @@
         </nav>
 
         <div class="card shadow-sm mb-4">
-            <div class="card-body p-4">
-                <h1 class="h4 fw-bold mb-1">Pelamar: {{ $vacancy->title }}</h1>
-                <p class="small text-secondary mb-0">Tinjau profil dan CV siswa yang melamar posisi ini.</p>
+            <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h1 class="h4 fw-bold mb-1">Pelamar: {{ $vacancy->title }}</h1>
+                    <p class="small text-secondary mb-0">Tinjau profil dan CV siswa yang melamar posisi ini.</p>
+                </div>
+                @php($exportQuery = array_filter(['vacancy_id' => $vacancy->id, 'status' => $filters['status'] ?? null, 'from' => $filters['from'] ?? null, 'to' => $filters['to'] ?? null]))
+                <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                    <a href="{{ route('exports.applications', array_merge(['format' => 'csv'], $exportQuery)) }}" class="btn btn-outline-success btn-sm">Export CSV</a>
+                    <a href="{{ route('exports.applications', array_merge(['format' => 'pdf'], $exportQuery)) }}" class="btn btn-outline-dark btn-sm">Cetak / PDF</a>
+                </div>
             </div>
         </div>
 

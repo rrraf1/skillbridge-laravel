@@ -5,10 +5,16 @@
 @section('content')
 <div class="container py-5">
     <div class="card shadow-sm mb-4">
-        <div class="card-body p-4 p-md-5">
-            <span class="badge bg-primary-subtle text-primary-emphasis text-uppercase">Dashboard Sekolah</span>
-            <h1 class="h3 fw-bold mt-2 mb-1">Tracer Study Alumni</h1>
-            <p class="text-secondary mb-0">{{ $school->school_name }} · Statistik berdasarkan data tracer study alumni sekolah Anda.</p>
+        <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="badge bg-primary-subtle text-primary-emphasis text-uppercase">Dashboard Sekolah</span>
+                <h1 class="h3 fw-bold mt-2 mb-1">Tracer Study Alumni</h1>
+                <p class="text-secondary mb-0">{{ $school->school_name }} · Statistik berdasarkan data tracer study alumni sekolah Anda.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                <a href="{{ route('exports.tracer', 'csv') }}" class="btn btn-outline-success btn-sm">Export CSV</a>
+                <a href="{{ route('exports.tracer', 'pdf') }}" class="btn btn-outline-dark btn-sm">Cetak / PDF</a>
+            </div>
         </div>
     </div>
 

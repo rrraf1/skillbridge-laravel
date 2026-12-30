@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\PortfolioController;
@@ -76,6 +77,32 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:admin'])
             Route::put('/badges/{badge}', 'updateBadge')->name('badges.update');
             Route::delete('/badges/{badge}', 'destroyBadge')->name('badges.destroy');
         });
+    });
+
+Route::middleware(['auth', 'activity.log'])
+    ->prefix('exports')
+    ->name('exports.')
+    ->controller(ExportController::class)
+    ->group(function () {
+        Route::get('/tracer/{format}', 'tracer')
+            ->middleware('ensure.role:school,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('tracer');
+
+        Route::get('/vacancies/{format}', 'vacancies')
+            ->middleware('ensure.role:company,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('vacancies');
+
+        Route::get('/applications/{format}', 'applications')
+            ->middleware('ensure.role:company,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('applications');
+
+        Route::get('/admin-report/{format}', 'adminReport')
+            ->middleware('ensure.role:admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('admin-report');
     });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])

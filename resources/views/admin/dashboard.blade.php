@@ -17,6 +17,24 @@
                     <p class="text-secondary mb-0">Halo, {{ auth()->user()->name }}. Seluruh metrik dan grafik dihitung langsung dari database aplikasi.</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Export Data
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Laporan Ringkasan Admin</h6></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.admin-report', 'csv') }}">Admin Report (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.admin-report', 'pdf') }}">Admin Report (PDF / Cetak)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Dataset Platform</h6></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.tracer', 'csv') }}">Tracer Study (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.tracer', 'pdf') }}">Tracer Study (PDF / Cetak)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.vacancies', 'csv') }}">Lowongan Kerja (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.vacancies', 'pdf') }}">Lowongan Kerja (PDF / Cetak)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.applications', 'csv') }}">Lamaran Kerja (CSV)</a></li>
+                            <li><a class="dropdown-item" href="{{ route('exports.applications', 'pdf') }}">Lamaran Kerja (PDF / Cetak)</a></li>
+                        </ul>
+                    </div>
                     <a href="{{ route('admin.users.index') }}" class="btn btn-primary">Kelola Pengguna</a>
                 </div>
             </div>

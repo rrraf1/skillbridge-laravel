@@ -11,7 +11,11 @@
                 <h1 class="h3 fw-bold mt-2 mb-1">Lowongan Pekerjaan Saya</h1>
                 <p class="text-secondary mb-0">Kelola lowongan dan informasi posisi yang tersedia di perusahaan Anda.</p>
             </div>
-            <a href="{{ route('company.jobs.create') }}" class="btn btn-primary flex-shrink-0">+ Buat Lowongan</a>
+            <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                <a href="{{ route('exports.vacancies', 'csv') }}" class="btn btn-outline-success">Export CSV</a>
+                <a href="{{ route('exports.vacancies', 'pdf') }}" class="btn btn-outline-dark">Cetak / PDF</a>
+                <a href="{{ route('company.jobs.create') }}" class="btn btn-primary">+ Buat Lowongan</a>
+            </div>
         </div>
     </div>
 
