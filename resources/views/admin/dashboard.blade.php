@@ -5,6 +5,8 @@
 @section('content')
 <div class="container py-5">
 
+    @include('admin._nav')
+
     {{-- Header --}}
     <div class="card shadow-sm mb-4">
         <div class="card-body p-4 p-md-5">

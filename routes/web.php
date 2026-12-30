@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminMasterDataController;
+use App\Http\Controllers\Admin\AdminRoleController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -36,7 +39,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:admin'])
@@ -44,6 +46,36 @@ Route::middleware(['auth', 'activity.log', 'ensure.role:admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::prefix('users')->name('users.')->controller(AdminUserController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{user}/edit', 'edit')->name('edit');
+            Route::put('/{user}', 'update')->name('update');
+            Route::delete('/{user}', 'destroy')->name('destroy');
+        });
+
+        Route::prefix('roles')->name('roles.')->controller(AdminRoleController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/{role}', 'update')->name('update');
+        });
+
+        Route::prefix('master')->name('master.')->controller(AdminMasterDataController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+
+            Route::get('/modules/create', 'createModule')->name('modules.create');
+            Route::post('/modules', 'storeModule')->name('modules.store');
+            Route::get('/modules/{module}/edit', 'editModule')->name('modules.edit');
+            Route::put('/modules/{module}', 'updateModule')->name('modules.update');
+            Route::delete('/modules/{module}', 'destroyModule')->name('modules.destroy');
+
+            Route::get('/badges/create', 'createBadge')->name('badges.create');
+            Route::post('/badges', 'storeBadge')->name('badges.store');
+            Route::get('/badges/{badge}/edit', 'editBadge')->name('badges.edit');
+            Route::put('/badges/{badge}', 'updateBadge')->name('badges.update');
+            Route::delete('/badges/{badge}', 'destroyBadge')->name('badges.destroy');
+        });
     });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])

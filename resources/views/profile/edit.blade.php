@@ -208,12 +208,20 @@
                         </form>
 
                     @else
-                        <p class="text-secondary mb-0">Akun Administrator tidak memerlukan profil tambahan. Dashboard Admin akan tersedia pada Phase 5.</p>
+                        <p class="text-secondary mb-0">Akun Administrator tidak memerlukan profil tambahan. Kelola pengguna, peran, dan data platform melalui Dashboard Admin.</p>
                     @endif
 
                     @isset($saveLabel)
                         <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between border-top pt-3 mt-2">
                             <button type="submit" form="profile-form" class="btn btn-primary">Simpan Profil {{ $saveLabel }}</button>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-danger">Keluar</button>
+                            </form>
+                        </div>
+                    @else
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between border-top pt-3 mt-4">
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-primary">Buka Dashboard Admin</a>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
                                 <button type="submit" class="btn btn-danger">Keluar</button>
