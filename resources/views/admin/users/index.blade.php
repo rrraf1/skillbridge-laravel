@@ -58,6 +58,14 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @php
+                                $roleBadgeClasses = [
+                                    'admin' => 'bg-danger-subtle text-danger-emphasis border border-danger-subtle',
+                                    'school' => 'bg-success-subtle text-success-emphasis border border-success-subtle',
+                                    'company' => 'bg-primary-subtle text-primary-emphasis border border-primary-subtle',
+                                    'student' => 'bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle',
+                                ];
+                            @endphp
                             @foreach ($users as $item)
                                 @php($isSelf = auth()->id() === $item->id)
                                 <tr>
@@ -70,7 +78,7 @@
                                     <td class="text-secondary">{{ '@' . $item->username }}</td>
                                     <td>{{ $item->email }}</td>
                                     <td>
-                                        <span class="badge bg-primary-subtle text-primary-emphasis text-uppercase">
+                                        <span class="badge text-uppercase {{ $roleBadgeClasses[$item->role] ?? 'bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle' }}">
                                             {{ $roles[$item->role] ?? $item->role }}
                                         </span>
                                     </td>
