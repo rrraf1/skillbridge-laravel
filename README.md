@@ -1,176 +1,147 @@
-OVERVIEW FUNGSIONAL PROYEK: SKILLBRIDGE SMK
-===========================================
+# SkillBridge SMK (Laravel + MySQL)
 
-A. WEB INI BUAT APA
--------------------
-SkillBridge SMK adalah website persiapan kerja untuk siswa SMK dan
-sekitarnya. Pengguna bisa:
-  - mengukur kesiapan kerja lewat tes kompetensi,
-  - melihat skill mana yang masih kurang,
-  - belajar modul sesuai kekurangan itu,
-  - berlatih menjawab pertanyaan interview,
-  - memajang proyek dalam portofolio,
-  - membuat CV siap-rekrutmen,
-  - melamar lowongan kerja,
-  - mengisi data alumni (tracer study) untuk sekolah.
+Platform persiapan karier berbahasa Indonesia untuk siswa SMK, sekolah, mitra industri (perusahaan), dan administrator.
 
-Semuanya dalam satu akun dan satu alur: tes -> tahu gap -> belajar ->
-latihan interview -> portofolio -> CV -> lamar kerja -> data alumni.
+Alur utama platform:
+`Asesmen Kompetensi → Identifikasi Skill Gap → Akademi Belajar & Gamifikasi → Simulasi Interview → Portofolio → CV ATS-Friendly → Lamaran Kerja → Tracer Study Alumni`
 
-B. SIAPA PENGGUNANYA (4 PERAN)
-------------------------------
-1. Siswa (student)   : memakai semua fitur karir. Ini peran utama.
-2. Sekolah (school)  : melihat statistik kesiapan & keterserapan
-                       lulusan serta hasil tracer study.
-3. Perusahaan (company): memasang lowongan dan melihat pelamar.
-4. Admin             : peran terdaftar, belum punya dashboard khusus.
+---
 
-Saat daftar, pengguna memilih peran, lalu melengkapi profil:
-  - Siswa    : nama, jurusan (RPL / TKJ), provinsi + kota asal.
-  - Sekolah  : nama sekolah, provinsi + kota.
-  - Perusahaan: nama perusahaan, bidang industri (8 pilihan: TI & Software,
-               Telekomunikasi, Perbankan & Keuangan, Manufaktur, Otomotif,
-               Konstruksi & Properti, Perdagangan & Ritel, Perhotelan &
-               Pariwisata, Media Kreatif, Transportasi & Logistik),
-               lokasi kantor.
-Daftar provinsi & kota memakai data statis seluruh Indonesia (38 provinsi).
-Login memakai email + kata sandi.
+## Tech Stack Aktual
 
-C. ISI HALAMAN & FUNGSINYA
---------------------------
-1. Halaman Depan (Landing)
-   6 kartu alur: Asesmen Kompetensi, Rekomendasi Belajar, Wawancara AI,
-   Galeri Portofolio, Resume ATS Friendly, Portal Kerja. Ada tombol
-   "Mulai Evaluasi Karir" (daftar kalau belum login, dashboard kalau sudah)
-   dan tombol masuk/daftar. Ada juga bagian penjelasan manfaat dan
-   testimoni/statistik pemasaran.
+- **Backend**: PHP `^8.3`, Laravel `^13.17`, MySQL 8 (default `.env.example`), SQLite `:memory:` (PHPUnit default)
+- **Authorization**: `spatie/laravel-permission` (`^8.6`) + custom middleware (`ensure.role`, `profile.completed`, `activity.log`)
+- **Frontend**: Blade Templates, **Bootstrap `5.3.9`**, Sass, Vite `8.0.0`, **Chart.js `4.6.3`**
+- **Testing**: PHPUnit `12.5` (140 automated tests / 851 assertions)
 
-2. Dashboard
-   Tampilannya berubah sesuai peran.
-   - Siswa:
-     * Readiness Score hasil tes terakhir (%), berwarna hijau >=80,
-       biru >=60, kuning di bawahnya.
-     * Grafik batang skor per skill (hijau = kompeten, kuning = perlu
-       penguatan) + dua daftar: "Kompeten" dan "Perlu Penguatan".
-     * Riwayat asesmen (bisa dibuka ulang laporannya).
-     * Tombol "Mulai Uji Kompetensi" / "Uji Ulang Kompetensi".
-     * Akses cepat ke Akademi Belajar dan Fitur Karir.
-   - Sekolah:
-     * Statistik keterserapan & kesiapan lulusan (grafik).
-     * Daftar data alumni dari tracer study (nama, jurusan, tahun lulus,
-       status kerja, perusahaan, jabatan, gaji, masukan untuk sekolah).
-   - Perusahaan:
-     * Talent pool / daftar pelamar yang masuk ke lowongan mereka.
+---
 
-3. Asesmen Kompetensi (tes)
-   Dua paket tes, masing-masing 5 soal pilihan ganda, durasi 20 menit:
-   - RPL: JavaScript Basics, OOP, Git & Version Control, Database & SQL,
-     Web Architecture & API.
-   - TKJ: Subnetting & IP Addressing, OSI Model Layers, Network Protocols,
-     Network Devices, Network Troubleshooting.
-   Alur: pilih paket -> baca instruksi -> jawab satu per satu (bisa
-   sebelumnya/berikutnya, ada indikator soal terjawab) -> kirim.
-   Hasil dihitung otomatis:
-   - Skor total 0-100 (persentase jawaban benar).
-   - Skor per skill; skill < 70% ditandai "gap", sisanya "kompeten".
-   - Rekomendasi modul belajar dibuat khusus untuk setiap skill yang gap.
+## Ringkasan Fitur (Phase 1–5)
 
-4. Laporan Hasil Tes (Report)
-   Halaman "Analisis Kesiapan Industri": skor kesiapan, pemetaan
-   kompetensi per skill, daftar gap, dan rekomendasi modul yang bisa
-   langsung diklik menuju materi belajarnya.
+### Phase 1 — Fondasi & Autentikasi
+- Landing page responsif, layout konsisten (`layouts/app.blade.php`), flash messages, dan modal konfirmasi global (`#confirmModal`).
+- Registrasi dengan pemilihan peran (`student`, `school`, `company`), login, logout, hashing kata sandi (`Hash::make`), validasi unik `email` & `username`.
 
-5. Akademi Belajar (Learning Hub)
-   Berisi 10 modul: 5 RPL dan 5 TKJ.
-   - RPL : Dasar JavaScript Modern & Async; OOP dengan TypeScript;
-           Git & GitHub; Desain Basis Data & SQL; Arsitektur Web & REST API.
-   - TKJ : IP Subnetting & CIDR; 7 Layer OSI; Protokol Jaringan;
-           Perangkat Jaringan; Troubleshooting Jaringan.
-   Tiap modul berisi 2-3 misi (total XP 200-300), dan tiap misi punya:
-   - materi bacaan berbentuk teks terformat (penjelasan + contoh kode),
-   - kuis singkat di akhir materi.
-   Fitur gamifikasi:
-   - XP bertambah setiap misi selesai; level naik tiap 500 XP,
-     ada progress bar level.
-   - 4 lencana (badge): "Langkah Pertama" (selesai 1 asesmen),
-     "Siap Industri" (skor >=80), "Pengejar Misi" (3 misi selesai),
-     "Sempurna" (skor 100).
-   - Riwayat aktivitas + XP yang didapat.
+### Phase 2 — Basis Data & Arsitektur Backend
+- 26 migrasi database (profil, asesmen, modul & misi belajar, badge, aktivitas, interview, portofolio, CV, lowongan, lamaran, tracer study, notifikasi, serta tabel Spatie Permission).
+- 20 model Eloquent lengkap dengan relasi dan casts.
+- Seeder komprehensif (role/permission, akun dummy 4 role, 2 paket asesmen, 10 modul belajar, 4 badge, lowongan, lamaran, portofolio, CV, dan tracer study).
+- Custom middleware: `EnsureRole` (`ensure.role`), `EnsureProfileCompleted` (`profile.completed`), dan `LogUserActivity` (`activity.log`).
 
-6. Simulasi Wawancara (Interview)
-   Pengguna memilih mulai -> sistem memberi 3 pertanyaan sesuai jurusan.
-   - RPL: state management React, debugging async JavaScript, alur Git tim.
-   - TKJ: troubleshooting "no internet", Switch vs Router & layer OSI,
-     pembagian subnet kelas C untuk 30 host.
-   Jawaban diketik bebas, satu per satu. Setelah pertanyaan terakhir,
-   sistem memberi umpan balik otomatis berisi:
-   - skor per pertanyaan (jawaban kosong 0, jawaban <25 karakter 40-60,
-     jawaban panjang 80-95),
-   - skor keseluruhan,
-   - analisis soft skill dan hard skill,
-   - 3 saran perbaikan yang menyesuaikan skor.
-   Menyelesaikan interview memberi 150 XP dan bisa memicu lencana.
+### Phase 3 — Fitur Utama Siswa
+- **Asesmen Kompetensi (RPL & TKJ)**: timer 20 menit, penilaian di server, deteksi gap kompetensi (`< 70%`), laporan + grafik Chart.js + rekomendasi modul.
+- **Akademi Belajar & Gamifikasi**: 10 modul (5 RPL, 5 TKJ), misi & kuis (HTML Markdown disanitasi dengan `html_input => strip`), XP, level (per 500 XP), 4 badge, dan riwayat aktivitas.
+- **Simulasi Interview**: 3 pertanyaan per jurusan dengan evaluasi berbasis aturan (*rule-based*, bukan model AI eksternal) dan reward 150 XP.
+- **Portofolio Kerja**: CRUD lengkap dengan upload gambar via Laravel `Storage` (`public` disk).
+- **CV ATS Generator**: editor dua panel + pratinjau langsung + export cetak/PDF (`@media print`).
 
-7. Portofolio Kerja
-   Galeri proyek siswa. Per proyek diisi: judul, deskripsi, tech stack,
-   tautan demo/repo, dan gambar/media. Kosong -> tampil pesan
-   "Portofolio Masih Kosong" dengan ajakan mengunggah karya.
+### Phase 4 — Bursa Kerja, Tracer Study & Pencarian
+- **Lowongan Perusahaan**: CRUD lowongan, aktif/nonaktif, tinjau pelamar dengan filter tanggal/status dan pagination.
+- **Portal Kerja Siswa**: filter jurusan, alur lamaran transaksional (`DB::transaction()`), cek kelengkapan CV & duplikasi, riwayat lamaran, dan pembatalan (`withdraw`).
+- **Tracer Study Alumni & Dashboard Sekolah**: formulir tracer study siswa serta dashboard analitik sekolah dengan grafik Chart.js (latest submission per alumni unik).
+- **Global Search**: pencarian lintas lowongan, modul belajar, dan portofolio dengan pagination Bootstrap 5.
 
-8. CV ATS Generator (Resume)
-   Formulir dua panel: kiri editor, kanan pratinjau CV langsung.
-   Isian: nama lengkap, email, telepon/WhatsApp, alamat, ringkasan
-   profesional, jurusan, daftar keahlian, pendidikan (sekolah, jurusan,
-   tahun masuk/lulus), pengalaman magang/kerja (perusahaan, posisi,
-   periode, deskripsi), dan proyek unggulan.
-   Hasilnya dokumen rapi siap dicetak/disimpan PDF (tampilan cetak
-   menyembunyikan navigasi).
+### Phase 5 — Admin Dashboard, Export, Notifikasi & Finalisasi
+- **P5-F1 — Admin Dashboard & Chart.js (`/admin/dashboard`)**: metrik real dari database melalui `AdminAnalyticsService` (total user per role, statistik asesmen & rata-rata readiness score per jurusan, lowongan aktif/nonaktif, distribusi status lamaran, hasil tracer study alumni unik, dan aktivitas terbaru platform).
+- **P5-F2 — Admin CRUD & Spatie Permission (`/admin/users`, `/admin/roles`, `/admin/master`)**: manajemen pengguna (proteksi anti self-delete & anti self-demote), sinkronisasi permission per role Spatie (proteksi permission inti role `admin`), serta CRUD data master Modul Belajar & Badge dengan `FormRequest`, pagination, dan `#confirmModal`.
+- **P5-F3 — Export Data CSV/PDF (`/exports/*`)**: export Tracer Study, Lowongan Kerja, Lamaran Kerja (dengan filter `vacancy_id`, `status`, `from`, `to`), dan Admin Report dalam format CSV (UTF-8 BOM + mitigasi CSV formula injection) dan PDF/Cetak A4 (`@media print`), lengkap dengan otorisasi per role dan proteksi anti-IDOR.
+- **P5-F4 — Laravel Notifications (`mail` + `database`)**:
+  - `NewJobApplicationNotification` dikirim ke akun perusahaan pemilik lowongan setelah siswa berhasil melamar.
+  - `ApplicationStatusChangedNotification` dikirim ke akun siswa pelamar setelah perusahaan memperbarui status lamaran.
+  - Keduanya dikirim setelah `DB::transaction()` berhasil commit.
+- **P5-F5 — QA, Audit Keamanan & Dokumentasi**: full regression test lulus, audit otorisasi/XSS/raw SQL/responsivitas, dan pembaruan `README.md`.
 
-9. Bursa Kerja (Job Portal)
-   - Siswa: melihat daftar lowongan, filter berdasarkan jurusan
-     (RPL/TKJ), membuka detail (deskripsi, kualifikasi, lokasi, gaji),
-     lalu melamar memakai CV yang sudah dibuat. Ada daftar "lamaran saya"
-     beserta status: submitted, reviewed, interviewing, hired, rejected,
-     withdrawn.
-   - Perusahaan: membuat lowongan (posisi, deskripsi, kualifikasi per
-     baris, lokasi, rentang gaji, jurusan yang dibutuhkan), melihat
-     daftar lowongan miliknya, dan melihat pelamar tiap lowongan lengkap
-     dengan profil, pendidikan, pengalaman, dan proyek pelamar.
-   Catatan: bursa kerja mulai dalam keadaan kosong; lowongan muncul
-   setelah ada akun perusahaan yang memasangnya. Melamar butuh CV yang
-   sudah dibuat (ada peringatan bila belum).
+---
 
-10. Tracer Study Alumni
-    Kuesioner untuk lulusan: nama, jurusan, tahun kelulusan, status
-    (bekerja / mencari kerja / lanjut kuliah / wirausaha), perusahaan,
-    jabatan, gaji bulanan, dan masukan untuk sekolah/kurikulum.
-    Setelah dikirim muncul konfirmasi "Umpan Balik Terkirim!".
-    Data ini yang tampil di dashboard sekolah. Sudah ada beberapa contoh
-    data alumni (mis. lulusan 2025 di PT Telkom, Tokopedia) sebagai
-    gambaran tampilan.
+## Panduan Setup Lokal
 
-D. MEKANIKA PENILAIAN & GAMIFIKASI (ringkas)
---------------------------------------------
-- Skor tes       : (jawaban benar / total soal) x 100.
-- Ambang gap     : skor skill < 70% => "gap" dan dapat rekomendasi modul.
-- Readiness score: skor tes terakhir, dipakai sebagai indikator utama.
-- XP             : 100 XP per misi, 150 XP per interview selesai.
-- Level          : 1 level per 500 XP.
-- Lencana        : 4 jenis, otomatis diberikan saat syarat terpenuhi.
+### Prasyarat
+- PHP `>= 8.3` dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `sqlite3`/`pdo_sqlite`
+- Composer `>= 2.x`
+- Node.js & npm
+- MySQL 8 (atau MariaDB yang kompatibel)
 
-E. BATASAN FUNGSIONAL YANG PERLU DIKETAHUI
-------------------------------------------
-- Semua data (akun, hasil tes, progres, lamaran, tracer) disimpan di
-  browser pengguna (localStorage). Tidak ada server, tidak ada
-  sinkronisasi antar perangkat, data hilang bila cache dibersihkan.
-- "AI" pada interview masih berupa aturan penilaian sederhana
-  (panjang jawaban + skor acak dalam rentang), bukan model AI sungguhan.
-- Bank soal masih kecil dan statis: 2 paket x 5 soal, 3 pertanyaan
-  interview per jurusan, 10 modul.
-- Tidak ada unggah file sungguhan untuk portofolio/CV; data berupa teks
-  dan tautan.
-- Tidak ada notifikasi email, chat, atau verifikasi akun.
-- Dashboard admin belum dibuat.
+### Langkah Instalasi
+1. **Install dependency PHP & JavaScript**
+   ```bash
+   composer install
+   npm install
+   ```
 
-Intinya: ini aplikasi web satu halaman berbahasa Indonesia yang
-membimbing siswa SMK dari "belum tahu kesiapannya" sampai "punya CV dan
-melamar kerja", dengan sekolah dan perusahaan sebagai pemantau.
+2. **Siapkan environment `.env`**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database di `.env` (default `.env.example`):
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=skillbridge_smk
+   DB_USERNAME=skillbridge
+   DB_PASSWORD=skillbridge_secret
+   MAIL_MAILER=log
+   ```
+   *(Catatan: `MAIL_MAILER=log` membuat notifikasi email tercatat aman di `storage/logs/laravel.log` selama pengembangan lokal.)*
+
+3. **Buat symlink storage (untuk upload avatar & portofolio)**
+   ```bash
+   php artisan storage:link
+   ```
+
+4. **Jalankan migrasi & seeder**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+5. **Build frontend asset**
+   - Untuk mode produksi / sekali build:
+     ```bash
+     npm run build
+     ```
+   - Untuk mode pengembangan (hot reload):
+     ```bash
+     npm run dev
+     ```
+
+6. **Jalankan server aplikasi**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi di `http://localhost:8000`.
+
+---
+
+## Menjalankan Automated Test
+
+PHPUnit dikonfigurasi menggunakan SQLite `:memory:` di `phpunit.xml`:
+
+```bash
+php artisan test
+```
+
+Status regresi terakhir (Phase 1–5): **140 passed / 140 tests (851 assertions)**.
+
+---
+
+## Akun Dummy (Hasil Seeder)
+
+Seluruh akun hasil `UserAndProfileSeeder` menggunakan password default: **`localhost`**
+
+| Peran | Nama | Username | Email | Keterangan |
+|---|---|---|---|---|
+| **Admin** | Administrator SkillBridge | `admin_sb` | `admin@skillbridge.test` | Akses penuh `/admin/*` & semua export |
+| **Sekolah** | Admin SMKN 1 Bandung | `smkn1_bdg` | `smkn1bandung@skillbridge.test` | SMK Negeri 1 Bandung |
+| **Sekolah** | Admin SMKN 2 Jakarta | `smkn2_jkt` | `smkn2jakarta@skillbridge.test` | SMK Negeri 2 Jakarta |
+| **Perusahaan** | HR PT Nusantara Tech | `nusantara_tech` | `hr@nusantaratech.test` | PT Nusantara Tech Solutions |
+| **Perusahaan** | Recruitment PT Garuda Net | `garuda_net` | `recruit@garudanet.test` | PT Garuda Net Infrastruktur |
+| **Siswa** | Febry Kaisar | `Febry K` | `febry@localhost` | RPL — SMKN 1 Bandung |
+| **Siswa** | Rizky Pratama | `rizky_rpl` | `rizky@student.test` | RPL — SMKN 1 Bandung |
+| **Siswa** | Siti Rahma | `siti_rpl` | `siti@student.test` | RPL — SMKN 1 Bandung |
+| **Siswa** | Budi Santoso | `budi_rpl` | `budi@student.test` | RPL — SMKN 1 Bandung |
+| **Siswa** | Dina Lestari | `dina_tkj` | `dina@student.test` | TKJ — SMKN 2 Jakarta |
+| **Siswa** | Fajar Nugroho | `fajar_tkj` | `fajar@student.test` | TKJ — SMKN 2 Jakarta |
+| **Siswa** | Nabila Putri | `nabila_tkj` | `nabila@student.test` | TKJ — SMKN 2 Jakarta |
+
+> **Catatan keamanan & batasan:** Akun dummy di atas hanya untuk pengembangan/pengujian lokal. Ganti seluruh kredensial sebelum deployment ke lingkungan publik. Fitur simulasi interview berjalan secara *rule-based* (bukan AI generatif sungguhan), dan export PDF memakai tampilan cetak browser A4 (`@media print`).
