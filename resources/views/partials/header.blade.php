@@ -23,7 +23,7 @@
             <ul class="navbar-nav align-items-lg-center gap-lg-1">
                 @auth
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+                        <a class="nav-link {{ request()->routeIs('dashboard', 'admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
                     </li>
 
                     @if ($role === 'student')

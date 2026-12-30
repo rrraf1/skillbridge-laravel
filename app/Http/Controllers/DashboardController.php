@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\AssessmentService;
 use App\Services\GamificationService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -15,11 +16,15 @@ class DashboardController extends Controller
     ) {
     }
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $user = $request->user();
 
-        // Dashboard untuk role lain dibuat di fase berikutnya.
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // Dashboard untuk role lain (school & company) tetap memakai view generik.
         if (! $user->isStudent()) {
             return view('dashboard.index');
         }
