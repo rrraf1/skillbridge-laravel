@@ -1,18 +1,31 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminMasterDataController;
+use App\Http\Controllers\Admin\AdminRoleController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\CompanyJobVacancyController;
+use App\Http\Controllers\StudentJobPortalController;
+use App\Http\Controllers\CompanyApplicantController;
+use App\Http\Controllers\TracerStudyController;
+use App\Http\Controllers\SchoolTracerDashboardController;
+use App\Http\Controllers\GlobalSearchController;
 
 
 Route::get('/', fn () => view('landing'))->name('landing');
-Route::get('/search', fn () => view('landing'))->name('search');
+Route::get('/search', [GlobalSearchController::class, 'index'])
+    ->middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->name('search');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -27,12 +40,124 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/jobs', fn () => view('dashboard.index'))->name('jobs.index');
-    Route::get('/tracer', fn () => view('dashboard.index'))->name('tracer.index');
-    Route::get('/company/jobs', fn () => view('dashboard.index'))->name('company.jobs.index');
-    Route::get('/school/tracer', fn () => view('dashboard.index'))->name('school.tracer.index');
-    Route::get('/admin/users', fn () => view('dashboard.index'))->name('admin.users.index');
 });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::prefix('users')->name('users.')->controller(AdminUserController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{user}/edit', 'edit')->name('edit');
+            Route::put('/{user}', 'update')->name('update');
+            Route::delete('/{user}', 'destroy')->name('destroy');
+        });
+
+        Route::prefix('roles')->name('roles.')->controller(AdminRoleController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/{role}', 'update')->name('update');
+        });
+
+        Route::prefix('master')->name('master.')->controller(AdminMasterDataController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+
+            Route::get('/modules/create', 'createModule')->name('modules.create');
+            Route::post('/modules', 'storeModule')->name('modules.store');
+            Route::get('/modules/{module}/edit', 'editModule')->name('modules.edit');
+            Route::put('/modules/{module}', 'updateModule')->name('modules.update');
+            Route::delete('/modules/{module}', 'destroyModule')->name('modules.destroy');
+
+            Route::get('/badges/create', 'createBadge')->name('badges.create');
+            Route::post('/badges', 'storeBadge')->name('badges.store');
+            Route::get('/badges/{badge}/edit', 'editBadge')->name('badges.edit');
+            Route::put('/badges/{badge}', 'updateBadge')->name('badges.update');
+            Route::delete('/badges/{badge}', 'destroyBadge')->name('badges.destroy');
+        });
+    });
+
+Route::middleware(['auth', 'activity.log'])
+    ->prefix('exports')
+    ->name('exports.')
+    ->controller(ExportController::class)
+    ->group(function () {
+        Route::get('/tracer/{format}', 'tracer')
+            ->middleware('ensure.role:school,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('tracer');
+
+        Route::get('/vacancies/{format}', 'vacancies')
+            ->middleware('ensure.role:company,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('vacancies');
+
+        Route::get('/applications/{format}', 'applications')
+            ->middleware('ensure.role:company,admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('applications');
+
+        Route::get('/admin-report/{format}', 'adminReport')
+            ->middleware('ensure.role:admin')
+            ->whereIn('format', ['csv', 'pdf'])
+            ->name('admin-report');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('tracer')
+    ->name('tracer.')
+    ->controller(TracerStudyController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:school', 'profile.completed'])
+    ->prefix('school/tracer')
+    ->name('school.tracer.')
+    ->controller(SchoolTracerDashboardController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
+    ->prefix('jobs')
+    ->name('jobs.')
+    ->controller(StudentJobPortalController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/applications', 'applications')->name('applications.index');
+        Route::get('/{jobVacancy}', 'show')->name('show');
+        Route::post('/{jobVacancy}/applications', 'apply')->name('applications.apply');
+        Route::delete('/applications/{jobApplication}', 'withdraw')->name('applications.withdraw');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.completed'])
+    ->prefix('company/jobs')
+    ->name('company.jobs.')
+    ->controller(CompanyJobVacancyController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{jobVacancy}', 'show')->name('show');
+        Route::get('/{jobVacancy}/applicants', [CompanyApplicantController::class, 'index'])->name('applicants.index');
+        Route::get('/{jobVacancy}/edit', 'edit')->name('edit');
+        Route::put('/{jobVacancy}', 'update')->name('update');
+        Route::patch('/{jobVacancy}/status', 'toggleStatus')->name('status');
+        Route::delete('/{jobVacancy}', 'destroy')->name('destroy');
+    });
+
+Route::middleware(['auth', 'activity.log', 'ensure.role:company', 'profile.completed'])
+    ->prefix('company/applications')
+    ->name('company.applications.')
+    ->controller(CompanyApplicantController::class)
+    ->group(function () {
+        Route::get('/{jobApplication}', 'show')->name('show');
+        Route::patch('/{jobApplication}', 'update')->name('update');
+    });
 
 Route::middleware(['auth', 'activity.log', 'ensure.role:student', 'profile.completed'])
     ->prefix('assessment')->name('assessment.')->group(function () {

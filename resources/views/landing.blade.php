@@ -7,9 +7,6 @@
 <section class="container py-5">
     <div class="row justify-content-center text-center py-lg-4">
         <div class="col-lg-9 col-xl-8">
-            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle text-uppercase px-3 py-2">
-                Platform Persiapan Karir Siswa SMK (RPL & TKJ)
-            </span>
 
             <h1 class="display-4 fw-bold mt-4">
                 Ukur Kesiapan Kerja, Tutup <span class="text-primary">Skill Gap</span>, dan Raih Karir Impian.
@@ -28,41 +25,6 @@
         </div>
     </div>
 
-    {{-- Statistik singkat --}}
-    <div class="row row-cols-2 row-cols-lg-4 g-3 justify-content-center mt-4">
-        <div class="col">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <p class="h3 fw-bold text-primary mb-1">2 Paket</p>
-                    <p class="small text-secondary mb-0">Uji Kompetensi RPL & TKJ</p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <p class="h3 fw-bold text-success mb-1">10 Modul</p>
-                    <p class="small text-secondary mb-0">Akademi Belajar Terstruktur</p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <p class="h3 fw-bold text-info mb-1">4 Peran</p>
-                    <p class="small text-secondary mb-0">Siswa, Sekolah, Industri, Admin</p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <p class="h3 fw-bold text-warning mb-1">100% ATS</p>
-                    <p class="small text-secondary mb-0">CV Generator Siap Rekrutmen</p>
-                </div>
-            </div>
-        </div>
-    </div>
 </section>
 
 {{-- 6 pilar fitur --}}
@@ -77,7 +39,7 @@
             <div class="col">
                 <div class="card h-100 bg-body-tertiary border-0 shadow-sm">
                     <div class="card-body p-4">
-                        <span class="badge text-bg-primary mb-3">01</span>
+                        <span class="badge text-bg-secondary mb-3">01</span>
                         <h3 class="h5 fw-bold">Asesmen Kompetensi</h3>
                         <p class="small text-secondary mb-0">Uji kemampuan teknis RPL (JavaScript, OOP, Git, SQL, Web API) dan TKJ (Subnetting, OSI, Protokol, Perangkat, Troubleshooting) dengan skor otomatis.</p>
                     </div>
@@ -86,7 +48,7 @@
             <div class="col">
                 <div class="card h-100 bg-body-tertiary border-0 shadow-sm">
                     <div class="card-body p-4">
-                        <span class="badge text-bg-success mb-3">02</span>
+                        <span class="badge text-bg-secondary mb-3">02</span>
                         <h3 class="h5 fw-bold">Rekomendasi Belajar</h3>
                         <p class="small text-secondary mb-0">Deteksi otomatis skill gap di bawah 70% beserta rekomendasi 10 modul belajar interaktif, misi, kuis, XP, level, dan lencana.</p>
                     </div>
@@ -95,7 +57,7 @@
             <div class="col">
                 <div class="card h-100 bg-body-tertiary border-0 shadow-sm">
                     <div class="card-body p-4">
-                        <span class="badge text-bg-info mb-3">03</span>
+                        <span class="badge text-bg-secondary mb-3">03</span>
                         <h3 class="h5 fw-bold">Simulasi Wawancara</h3>
                         <p class="small text-secondary mb-0">Latihan menjawab 3 pertanyaan teknis sesuai jurusan dengan umpan balik terstruktur, analisis hard/soft skill, dan hadiah 150 XP.</p>
                     </div>
@@ -104,7 +66,7 @@
             <div class="col">
                 <div class="card h-100 bg-body-tertiary border-0 shadow-sm">
                     <div class="card-body p-4">
-                        <span class="badge text-bg-warning mb-3">04</span>
+                        <span class="badge text-bg-secondary mb-3">04</span>
                         <h3 class="h5 fw-bold">Galeri Portofolio</h3>
                         <p class="small text-secondary mb-0">Pamerkan proyek unggulan lengkap dengan deskripsi, tech stack, tautan demo/repository, serta unggahan gambar karya nyata.</p>
                     </div>
@@ -113,7 +75,7 @@
             <div class="col">
                 <div class="card h-100 bg-body-tertiary border-0 shadow-sm">
                     <div class="card-body p-4">
-                        <span class="badge text-bg-danger mb-3">05</span>
+                        <span class="badge text-bg-secondary mb-3">05</span>
                         <h3 class="h5 fw-bold">Resume ATS Friendly</h3>
                         <p class="small text-secondary mb-0">Editor CV dua panel dengan pratinjau langsung yang rapi, ramah sistem ATS perusahaan, serta siap cetak atau simpan ke PDF.</p>
                     </div>

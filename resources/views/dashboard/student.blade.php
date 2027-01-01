@@ -66,15 +66,6 @@
         </div>
     </div>
 
-    {{-- Akses cepat --}}
-    <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="{{ route('assessment.index') }}" class="btn btn-outline-primary">Asesmen</a>
-        <a href="{{ route('learning.index') }}" class="btn btn-outline-primary">Akademi Belajar</a>
-        <a href="{{ route('interview.index') }}" class="btn btn-outline-primary">Simulasi Interview</a>
-        <a href="{{ route('portfolio.index') }}" class="btn btn-outline-primary">Portofolio</a>
-        <a href="{{ route('resume.index') }}" class="btn btn-outline-primary">CV ATS</a>
-    </div>
-
     <div class="row g-4">
         {{-- Rekomendasi --}}
         <div class="col-lg-6">

@@ -7,8 +7,6 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <h1 class="h3 fw-bold mb-1">Kelola Profil</h1>
-            <p class="text-secondary mb-4">Role akun: <span class="fw-semibold text-uppercase">{{ $user->role }}</span></p>
-
             <div class="card shadow-sm">
                 <div class="card-body p-4">
 
@@ -41,8 +39,8 @@
                     </div>
 
                     @if ($user->hasRole('student'))
-                        @php $profile = $user->studentProfile; @endphp
-                        <form action="{{ route('profile.student.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
+                        @php $profile = $user->studentProfile; $saveLabel = 'Siswa'; @endphp
+                        <form id="profile-form" action="{{ route('profile.student.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
                             @csrf
                             @method('PUT')
 
@@ -106,14 +104,11 @@
                                 <input type="file" name="avatar" accept="image/*" class="form-control">
                             </div>
 
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary">Simpan Profil Siswa</button>
-                            </div>
                         </form>
 
                     @elseif ($user->hasRole('school'))
-                        @php $profile = $user->schoolProfile; @endphp
-                        <form action="{{ route('profile.school.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
+                        @php $profile = $user->schoolProfile; $saveLabel = 'Sekolah'; @endphp
+                        <form id="profile-form" action="{{ route('profile.school.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
                             @csrf
                             @method('PUT')
 
@@ -157,14 +152,11 @@
                                 <input type="file" name="avatar" accept="image/*" class="form-control">
                             </div>
 
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary">Simpan Profil Sekolah</button>
-                            </div>
                         </form>
 
                     @elseif ($user->hasRole('company'))
-                        @php $profile = $user->companyProfile; @endphp
-                        <form action="{{ route('profile.company.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
+                        @php $profile = $user->companyProfile; $saveLabel = 'Perusahaan'; @endphp
+                        <form id="profile-form" action="{{ route('profile.company.update') }}" method="POST" enctype="multipart/form-data" class="row g-3">
                             @csrf
                             @method('PUT')
 
@@ -213,14 +205,29 @@
                                 <input type="file" name="avatar" accept="image/*" class="form-control">
                             </div>
 
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary">Simpan Profil Perusahaan</button>
-                            </div>
                         </form>
 
                     @else
-                        <p class="text-secondary mb-0">Akun Administrator tidak memerlukan profil tambahan. Dashboard Admin akan tersedia pada Phase 5.</p>
+                        <p class="text-secondary mb-0">Akun Administrator tidak memerlukan profil tambahan. Kelola pengguna, peran, dan data platform melalui Dashboard Admin.</p>
                     @endif
+
+                    @isset($saveLabel)
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between border-top pt-3 mt-2">
+                            <button type="submit" form="profile-form" class="btn btn-primary">Simpan Profil {{ $saveLabel }}</button>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-danger">Keluar</button>
+                            </form>
+                        </div>
+                    @else
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between border-top pt-3 mt-4">
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-primary">Buka Dashboard Admin</a>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-danger">Keluar</button>
+                            </form>
+                        </div>
+                    @endisset
                 </div>
             </div>
         </div>

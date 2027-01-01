@@ -13,7 +13,7 @@ class UserAndProfileSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = Hash::make('Password123!');
+        $password = Hash::make('localhost');
 
         // 1. Admin
         $admin = User::updateOrCreate(
@@ -138,7 +138,13 @@ class UserAndProfileSeeder extends Seeder
 
         // 4. Students
         $studentsData = [
-            ['email' => 'febry@gmail.test', 'username' => 'Febry K', 'name' => 'Febry Kaisar', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 0, 'level' => 1],
+            ['email' => 'febry@localhost', 'username' => 'Febry K', 'name' => 'Febry Kaisar', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 0, 'level' => 1],
+            ['email' => 'rizky@student.test', 'username' => 'rizky_rpl', 'name' => 'Rizky Pratama', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'Laravel', 'MySQL', 'Git'], 'status' => 'seeking', 'xp' => 250, 'level' => 1],
+            ['email' => 'siti@student.test', 'username' => 'siti_rpl', 'name' => 'Siti Rahma', 'major' => 'RPL', 'school' => 0, 'skills' => ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS'], 'status' => 'seeking', 'xp' => 300, 'level' => 1],
+            ['email' => 'budi@student.test', 'username' => 'budi_rpl', 'name' => 'Budi Santoso', 'major' => 'RPL', 'school' => 0, 'skills' => ['PHP', 'SQL', 'Algoritma'], 'status' => 'continuing_education', 'xp' => 150, 'level' => 1],
+            ['email' => 'dina@student.test', 'username' => 'dina_tkj', 'name' => 'Dina Lestari', 'major' => 'TKJ', 'school' => 1, 'skills' => ['Subnetting', 'MikroTik', 'Routing'], 'status' => 'seeking', 'xp' => 200, 'level' => 1],
+            ['email' => 'fajar@student.test', 'username' => 'fajar_tkj', 'name' => 'Fajar Nugroho', 'major' => 'TKJ', 'school' => 1, 'skills' => ['Linux', 'Nginx', 'SSH'], 'status' => 'seeking', 'xp' => 400, 'level' => 1],
+            ['email' => 'nabila@student.test', 'username' => 'nabila_tkj', 'name' => 'Nabila Putri', 'major' => 'TKJ', 'school' => 1, 'skills' => ['Jaringan', 'Troubleshooting'], 'status' => 'entrepreneur', 'xp' => 100, 'level' => 1],
         ];
 
         foreach ($studentsData as $data) {

@@ -13,16 +13,17 @@
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
-            {{-- Pencarian global --}}
-            <form class="d-flex flex-grow-1 my-3 my-lg-0 mx-lg-3" role="search" action="{{ route('search') }}" method="GET">
-                <input class="form-control" type="search" name="q" value="{{ request('q') }}"
-                       placeholder="Cari lowongan, modul, portofolio..." aria-label="Pencarian global">
-            </form>
+            @if ($role === 'student')
+                <form class="d-flex flex-grow-1 my-3 my-lg-0 mx-lg-3" role="search" action="{{ route('search') }}" method="GET">
+                    <input class="form-control" type="search" name="q" value="{{ request('q') }}"
+                           placeholder="Cari lowongan, modul, portofolio..." aria-label="Pencarian global">
+                </form>
+            @endif
 
             <ul class="navbar-nav align-items-lg-center gap-lg-1">
                 @auth
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+                        <a class="nav-link {{ request()->routeIs('dashboard', 'admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
                     </li>
 
                     @if ($role === 'student')
@@ -58,21 +59,10 @@
                         </li>
                     @endif
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {{ auth()->user()->name }}
-                            <span class="badge text-bg-secondary text-uppercase">{{ $role === 'student' ? 'Siswa' : $role }}</span>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('profile.edit') }}" role="button">
+                            Profil
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item text-danger">Keluar</button>
-                                </form>
-                            </li>
-                        </ul>
                     </li>
                 @else
                     <li class="nav-item">
